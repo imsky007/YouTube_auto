@@ -1,1 +1,18 @@
 
+name: Daily Automation
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  daily-task:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start Daily Task
+        run: |
+          echo "Hello! Daily workflow is running."
+          echo "Date: $(date)"
+
