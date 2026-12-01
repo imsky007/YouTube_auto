@@ -3,7 +3,7 @@ name: Daily Automation
 
 "on":
   schedule:
-    - cron: '30 3 * * *'
+    - cron: - cron: '30 12 * * *'
   workflow_dispatch:
 
 jobs:
