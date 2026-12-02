@@ -19,7 +19,10 @@ jobs:
             exit 1
           fi
 
-          response=$(curl --fail-with-body -sS \
+          response=$(curl --retry 3 \
+            --retry-delay 2 \
+            --retry-max-time 30 \
+            --fail-with-body -sS \
             -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
