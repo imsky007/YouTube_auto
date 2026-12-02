@@ -28,7 +28,7 @@ jobs:
             -H "Content-Type: application/json" \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-3.8-flash",
               "input": "Reply with exactly: GEMINI_CONNECTED"
             }')
 
