@@ -1,4 +1,3 @@
-
 name: Daily Automation
 
 on:
@@ -9,8 +8,40 @@ on:
 jobs:
   daily-task:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Start Daily Task
+      - name: Test Gemini API Connection
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          echo "Hello! Daily workflow is running"
-          echo "Date: $(date)"
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is missing"
+            exit 1
+          fi
+
+          response=$(curl --fail-with-body -sS \
+            -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Api-Revision: 2026-05-20" \
+            -d '{
+              "model": "gemini-4-hydrogen",
+              "input": "Reply with exactly: GEMINI_CONNECTED"
+            }')
+
+          echo "$response" | python -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          texts = [
+              item["text"]
+              for step in data.get("steps", [])
+              if step.get("type") == "model_output"
+              for item in step.get("content", [])
+              if item.get("type") == "text"
+          ]
+          if not texts:
+              print("No text response received")
+              sys.exit(1)
+          print("\n".join(texts))
+          '
+          
